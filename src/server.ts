@@ -4,7 +4,7 @@ import app from "./app";
 const PORT = 3000;
 // Change the following database connection string.
 const MONGO_URI =
-  "mongodb+srv://mohdammadsalif_db_user:ZosXEvOtjtV7tL00@development.runj9ul.mongodb.net/pocTokenSystem?appName=Development";
+  "";
 
 async function start() {
   try {
