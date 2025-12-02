@@ -3,6 +3,7 @@ import {
   storeTokens,
   updateProfile,
   bulkUpdate,
+  updateToken,
 } from "../controllers/profileController";
 import { singleUserAuth } from "../middleware/auth";
 
@@ -12,7 +13,8 @@ const router = Router();
 router.use(singleUserAuth);
 
 router.post("/tokens", storeTokens);
-router.put("/:profileId", updateProfile);
-router.put("/bulk/update", bulkUpdate);
+router.post("/:profileId/token", updateToken);
+router.post("/:profileId", updateProfile);
+router.post("/bulk/update", bulkUpdate);
 
 export default router;

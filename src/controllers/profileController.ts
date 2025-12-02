@@ -23,22 +23,73 @@ export async function storeTokens(req: Request, res: Response) {
       { upsert: true, new: true }
     );
 
-    res
-      .status(200)
-      .json({
-        success: true,
-        message: "Tokens stored successfully",
-        data: document,
-      });
+    res.status(200).json({
+      success: true,
+      message: "Tokens stored successfully",
+      data: document,
+    });
   } catch (err: unknown) {
     const error = err as Error;
     console.error("Error storing tokens:", error);
-    res
-      .status(500)
-      .json({
-        success: false,
-        message: error?.message || "Internal server error",
-      });
+    res.status(500).json({
+      success: false,
+      message: error?.message || "Internal server error",
+    });
+  }
+}
+
+/**
+ * Update stored token
+ */
+export async function updateToken(req: Request, res: Response) {
+  try {
+    const { profileId } = req.params;
+    const { token } = req.body;
+    console.log(req.body.token);
+
+    if (token === "") {
+      res
+        .status(400)
+        .json({ success: false, message: "token must not be empty" });
+      return;
+    }
+
+    const ownerId = req.user!.id;
+    const store = await TokenStoreModel.findOne({ ownerId });
+
+    if (!store) {
+      res
+        .status(200)
+        .json({ success: false, message: "No token list found", data: [] });
+      return;
+    }
+
+    const profile = store.profiles.find((p) => p.profileId === profileId);
+
+    if (!profile) {
+      res
+        .status(200)
+        .json({ success: false, message: "Profile token not found", data: [] });
+      return;
+    }
+
+    const document = await TokenStoreModel.updateOne(
+      { "profiles.profileId": profileId },
+      { $set: { "profiles.$.token": token } }
+    );
+
+    res.status(200).json({
+      success: true,
+      message: "Tokens updated successfully",
+      data: document,
+    });
+  } catch (err: unknown) {
+    const error = err as Error;
+    console.error("Error storing tokens:", error);
+    res.status(500).json({
+      success: false,
+      message: error?.message || "Internal server error",
+    });
   }
 }
 
@@ -147,11 +198,9 @@ export async function bulkUpdate(req: Request, res: Response) {
   } catch (err: unknown) {
     const error = err as Error;
     console.error("Bulk update error:", error);
-    res
-      .status(500)
-      .json({
-        success: false,
-        message: error?.message || "Internal server error",
-      });
+    res.status(500).json({
+      success: false,
+      message: error?.message || "Internal server error",
+    });
   }
 }
