@@ -1,0 +1,28 @@
+{
+  "name": "token-system",
+  "version": "1.0.0",
+  "main": "dist/server.js",
+  "author": {
+    "name": "Salif-Shaikh",
+    "email": "mdsalifsk@gmail.com",
+    "github": "https://github.com/TheSalifShaikh",
+    "linkedin": "https://www.linkedin.com/in/salif-shaikh-2b6412253/"
+  },
+  "scripts": {
+    "dev": "ts-node-dev --respawn --transpile-only src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "seed": "ts-node-dev --transpile-only src/seed.ts"
+  },
+  "dependencies": {
+    "chalk": "^5.6.2",
+    "express": "^4.19.0",
+    "mongoose": "^8.0.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.0.0",
+    "ts-node-dev": "^2.0.0",
+    "typescript": "^5.0.0"
+  }
+}

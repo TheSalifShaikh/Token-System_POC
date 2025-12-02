@@ -1,0 +1,17 @@
+# Node
+node_modules/
+npm-debug.log
+
+# Env
+.env
+
+# Build
+dist/
+coverage/
+
+# OS/System
+.DS_Store
+
+# Logs
+logs/
+*.log
